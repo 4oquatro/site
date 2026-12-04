@@ -1,6 +1,6 @@
 # The site as an image: Node builds the static files, nginx serves them. Nothing of Node reaches the final image.
 
-FROM node:24.23.0-alpine AS build
+FROM node:26.14.0-alpine AS build
 WORKDIR /site
 COPY package.json package-lock.json ./
 # Without scripts: the postinstall (nuxt prepare) needs the source, and the build prepares anyway.
