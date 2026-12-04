@@ -1,0 +1,300 @@
+/*
+ * Kevin design tokens — single source of truth.
+ * The world is a flat stage: square corners, hairline rules, no boxes around content.
+ * Tailwind reads every token below as a utility (bg-canvas, rounded-md, shadow-lg…).
+ * Tailwind's default palette, radii, shadows, type scale, blur and easings are switched off,
+ * so only these values can be used. Dark is the default; light overrides at the bottom.
+ * Catalogued for /design-system in tokens.ts.
+ */
+@theme static {
+  /* ---- reset Tailwind defaults ---- */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
+  /* ---- brand (from brand/tokens.json) ---- */
+  --color-red: #bf0013;
+  --color-red-400: #ff4d5e;
+  --color-ink: #1d1d1f;
+  --color-paper: #f5f5f7;
+  --color-black: #0e0e10;
+  --color-white: #ffffff;
+
+  /* ---- neutral scale, derived from paper → ink → black ---- */
+  --color-neutral-50: #f5f5f7;
+  --color-neutral-100: #e8e8ed;
+  --color-neutral-200: #d2d2d7;
+  --color-neutral-300: #aeaeb4;
+  --color-neutral-400: #86868b;
+  --color-neutral-500: #6e6e73;
+  --color-neutral-600: #48484c;
+  --color-neutral-650: #38383c;
+  --color-neutral-700: #2c2c2f;
+  --color-neutral-800: #1d1d1f;
+  --color-neutral-850: #161618;
+  --color-neutral-900: #0e0e10;
+
+  /* ---- semantic surfaces and text (dark) ---- */
+  --color-canvas: var(--color-neutral-900);
+  --color-surface: var(--color-neutral-850);
+  --color-raised: var(--color-neutral-800);
+  --color-hover: var(--color-neutral-700);
+  --color-line: var(--color-neutral-650);
+  --color-line-strong: var(--color-neutral-600);
+  --color-fg: var(--color-neutral-50);
+  --color-fg-muted: var(--color-neutral-300);
+  --color-fg-subtle: var(--color-neutral-400);
+  --color-scrim: rgb(14 14 16 / 0.72);
+
+  /* ---- brand roles ---- */
+  --color-brand: var(--color-red);
+  --color-brand-hover: #d40a1f;
+  --color-brand-fg: var(--color-red-400);
+  --color-on-brand: var(--color-white);
+  --color-focus: var(--color-red-400);
+
+  /* ---- status. Danger is a vermilion, deliberately apart from the brand red ---- */
+  --color-success: #4cc38a;
+  --color-warning: #f2b24a;
+  --color-danger: #ff7a45;
+  --color-brand-soft: color-mix(in srgb, var(--color-brand-fg) 14%, transparent);
+  --color-success-soft: color-mix(in srgb, var(--color-success) 14%, transparent);
+  --color-warning-soft: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  --color-neutral-soft: color-mix(in srgb, var(--color-fg) 8%, transparent);
+
+  /* ---- typography ---- */
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 3rem;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 3.75rem;
+  --text-display: 5.5rem;
+  --text-display--line-height: 5.5rem;
+  /* display voice: wide Archivo, tight */
+  --display-stretch: 112%;
+  --display-tracking: -0.035em;
+
+  /* ---- spacing: 4 px scale (p-1 = 4px, p-4 = 16px…) ---- */
+  --spacing: 0.25rem;
+
+  /* ---- radii: the pixel language has no curves. Kept as tokens so a host can soften them. ---- */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-full: 0;
+
+  /* ---- borders ---- */
+  --border-width-hairline: 1px;
+  --border-width-strong: 2px;
+
+  /* ---- elevation ---- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 64px -16px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 1px 0 0 var(--color-brand-fg);
+
+  /* ---- blur ---- */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 32px;
+
+  /* ---- opacity ---- */
+  --opacity-disabled: 0.4;
+  --opacity-dim: 0.64;
+
+  /* ---- z-index ---- */
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-incident: 60;
+
+  /* ---- motion ---- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-reveal: 1200ms;
+  --duration-scan: 2400ms;
+  --duration-breath: 4000ms;
+  --duration-stagger: 60ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-breath: breath var(--duration-breath) var(--ease-in-out) infinite;
+  --animate-ping: ping var(--duration-reveal) var(--ease-out) infinite;
+  --animate-shimmer: shimmer var(--duration-scan) linear infinite;
+  --animate-scan: scan var(--duration-scan) var(--ease-in-out) infinite;
+  --animate-rise: rise var(--duration-slow) var(--ease-out) both;
+  --animate-spin: spin var(--duration-reveal) linear infinite;
+  --animate-sweep: sweep var(--duration-reveal) var(--ease-in-out) infinite;
+
+  @keyframes breath {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(0.94);
+      opacity: 0.82;
+    }
+  }
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes scan {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(var(--scan-distance, 100%));
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 2));
+    }
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Light theme: same token names, paper-based values. Works on <html> or on any subtree. */
+[data-theme='light'] {
+  --color-canvas: var(--color-neutral-50);
+  --color-surface: var(--color-white);
+  --color-raised: var(--color-white);
+  --color-hover: var(--color-neutral-100);
+  --color-line: var(--color-neutral-200);
+  --color-line-strong: var(--color-neutral-300);
+  --color-fg: var(--color-neutral-800);
+  --color-fg-muted: var(--color-neutral-600);
+  --color-fg-subtle: var(--color-neutral-500);
+  --color-scrim: rgb(29 29 31 / 0.4);
+
+  --color-brand-hover: #a30010;
+  --color-brand-fg: var(--color-red);
+  --color-focus: var(--color-red);
+
+  --color-success: #1a7f4e;
+  --color-warning: #8f5a00;
+  --color-danger: #c2410c;
+
+  --shadow-sm: 0 1px 2px rgb(29 29 31 / 0.06);
+  --shadow-md: 0 8px 24px -8px rgb(29 29 31 / 0.12);
+  --shadow-lg: 0 24px 64px -16px rgb(29 29 31 / 0.2);
+}
+
+/* Mixed tokens must be re-resolved wherever a theme is set. */
+[data-theme] {
+  --color-brand-soft: color-mix(in srgb, var(--color-brand-fg) 14%, transparent);
+  --color-success-soft: color-mix(in srgb, var(--color-success) 14%, transparent);
+  --color-warning-soft: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  --color-neutral-soft: color-mix(in srgb, var(--color-fg) 8%, transparent);
+  --shadow-glow: 0 1px 0 0 var(--color-brand-fg);
+  color: var(--color-fg);
+}
+
+/* Token-backed utilities Tailwind has no namespace for. */
+@utility display {
+  font-stretch: var(--display-stretch);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+@utility duration-reveal {
+  transition-duration: var(--duration-reveal);
+}
+@utility z-raised {
+  z-index: var(--z-raised);
+}
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-nav {
+  z-index: var(--z-nav);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-incident {
+  z-index: var(--z-incident);
+}
+@utility opacity-disabled {
+  opacity: var(--opacity-disabled);
+}
+@utility opacity-dim {
+  opacity: var(--opacity-dim);
+}

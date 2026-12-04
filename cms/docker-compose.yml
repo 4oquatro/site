@@ -1,0 +1,57 @@
+# Content panel of the 4o4 site (Directus + Postgres). Site only: Kevin uses none of it.
+# Runs on the server behind Tailscale: the port is open to the machine itself only (127.0.0.1).
+# Secrets live in .env (copy .env.example). They never go into the repository.
+services:
+  database:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: directus
+      POSTGRES_USER: directus
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '--host=localhost', '--username=directus', '--dbname=directus']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  directus:
+    # Pinned on purpose: to update, change this number after reading the release notes.
+    image: directus/directus:12.7.0
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8055:8055'
+    environment:
+      SECRET: ${DIRECTUS_SECRET:?set DIRECTUS_SECRET in .env}
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL in .env}
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: directus
+      DB_USER: directus
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Used only on first start, to create the first user.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      # Empty runs the Core tier (3 people in the panel, 25 collections, 5 flows).
+      LICENSE_KEY: ${LICENSE_KEY:-}
+    volumes:
+      - uploads:/directus/uploads
+      - extensions:/directus/extensions
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:8055/server/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  database:
+  uploads:
+  extensions:

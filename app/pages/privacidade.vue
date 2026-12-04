@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import { analyticsOn } from '@/analytics'
+import { usePage } from '@/seo'
+import { site } from '@/site'
+
+usePage({ title: 'Privacidade — 4o4', description: 'O que a 4o4 faz com os dados de quem visita o site e de quem escreve para ela.', path: '/privacidade' })
+
+const topics = [
+  { title: 'Quem responde', body: `A 4o4 é a responsável pelos dados tratados neste site. O encarregado de dados é Gustavo Gebhardt, e o canal é ${site.email}.` },
+  { title: 'Quais dados', body: `Este site não tem formulário de cadastro e não usa cookies de publicidade. ${analyticsOn ? 'Se você aceitar, o Google Analytics conta as páginas visitadas e os cliques nos botões de contato, com cookies próprios dele; se recusar, nada é contado. A escolha pode ser mudada no rodapé, em "Contagem de visitas".' : 'Ele não rastreia a sua navegação.'} A demonstração do Kevin roda no seu navegador: o que você digita nela não é enviado a lugar nenhum.` },
+  { title: 'O que fica no seu aparelho', body: 'Três coisas, guardadas no seu próprio navegador: a escolha de tema claro ou escuro, a sua resposta sobre a contagem de visitas e qual versão da página inicial você viu (o site tem duas, e você vê sempre a mesma). Se você chegou por um link de campanha, o nome da campanha fica guardado só durante a visita.' },
+  { title: 'Quando você escreve para nós', body: `Recebemos o que você mandar por e-mail: seu endereço, seu nome e o que contar sobre a empresa. Usamos isso para responder ao seu pedido, e para mais nada. A base legal é o seu próprio pedido de contato (LGPD, art. 7º, V).${site.bookingUrl ? ' Se você pedir o Raio-X, a agenda é do Cal.com: ela é carregada do Cal.com na página "Peça o seu Raio-X" e, em uma das versões, também no fim da página inicial e das páginas por setor, mesmo que você recuse a contagem de visitas. O que você preencher nela (nome, e-mail, empresa) fica também com o Cal.com, que envia a confirmação, junto com o nome da campanha, se houver.' : ''}` },
+  { title: 'Com quem dividimos', body: `Não vendemos seus dados. Usamos serviços de terceiros para atender você: o serviço de e-mail${site.bookingUrl ? ', o Cal.com (agenda), o Google Meet (vídeo da conversa)' : ''}${analyticsOn ? ' e, se você aceitar a contagem de visitas, o Google Analytics' : ''}.` },
+  { title: 'Por quanto tempo', body: 'Enquanto durar a conversa. Se ela não seguir, apagamos o contato em até 12 meses. Você pode pedir a exclusão antes disso, a qualquer momento.' },
+]
+</script>
+
+<template>
+  <article class="mx-auto w-full max-w-7xl px-5 pt-8 pb-24 sm:px-10 lg:pt-16">
+    <p class="text-sm text-fg-muted">Privacidade</p>
+    <h1 class="display mt-4 max-w-4xl text-5xl md:text-display">Usamos o seu contato para responder a você.</h1>
+    <p class="mt-6 max-w-xl text-xl text-fg-muted">E para mais nada. O resto desta página é o detalhe.</p>
+    <dl class="mt-16 border-b border-line">
+      <div v-for="topic in topics" :key="topic.title" class="grid gap-x-16 gap-y-2 border-t border-line py-6 lg:grid-cols-12">
+        <dt class="display text-2xl lg:col-span-4">{{ topic.title }}</dt>
+        <dd class="max-w-2xl text-lg text-fg-muted lg:col-span-8">{{ topic.body }}</dd>
+      </div>
+      <div class="grid gap-x-16 gap-y-2 border-t border-line py-6 lg:grid-cols-12">
+        <dt class="display text-2xl lg:col-span-4">Seus direitos</dt>
+        <dd class="max-w-2xl text-lg text-fg-muted lg:col-span-8">
+          Você pode pedir para ver, corrigir ou apagar seus dados escrevendo para
+          <a :href="`mailto:${site.email}`" class="font-mono text-base text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>.
+        </dd>
+      </div>
+    </dl>
+  </article>
+</template>

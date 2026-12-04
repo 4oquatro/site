@@ -1,0 +1,10 @@
+node_modules
+dist
+.nuxt
+.output
+.DS_Store
+*.local
+# The repository is public. Values for a build live in GitHub Actions variables, never in a committed .env.
+.env
+.env.*
+!.env.example
