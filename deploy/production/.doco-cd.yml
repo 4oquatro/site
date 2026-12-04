@@ -1,0 +1,4 @@
+name: site-4o4
+working_dir: deploy
+compose_files: [compose.yml]
+timeout: 5m
