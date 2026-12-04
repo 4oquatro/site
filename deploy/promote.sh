@@ -18,8 +18,8 @@ keys="$(mktemp -d)"
 trap 'rm -rf "$keys"' EXIT
 printf '%s\n' "$PRODUCTION_DEPLOY_KEY" > "$keys/key"
 chmod 600 "$keys/key"
-# GitHub's own host keys, fetched over HTTPS.
-curl -fsSL https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com \(.)"' > "$keys/known_hosts"
+# GitHub's published host key (docs.github.com, "GitHub's SSH key fingerprints"). Written here so the run asks nothing of the API.
+echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$keys/known_hosts"
 export GIT_SSH_COMMAND="ssh -i $keys/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$keys/known_hosts -o StrictHostKeyChecking=yes"
 
 work="$(mktemp -d)"
