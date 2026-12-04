@@ -11,7 +11,20 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # A new major of these is a migration, done by hand.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
     commit-message: { prefix: chore }
+    ignore:
+      # Node stays on 24 (.nvmrc and "engines" in package.json).
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+      # nginx stays on the stable line (1.30): patches only, never the mainline (1.31, 1.33...).
+      - dependency-name: nginxinc/nginx-unprivileged
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
