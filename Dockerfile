@@ -15,7 +15,7 @@ ENV VITE_BOOKING_URL=$VITE_BOOKING_URL VITE_GA_ID=$VITE_GA_ID VITE_KEVIN_URL=$VI
 RUN npm run build
 
 # Runs as a non-root user and listens on 8080. HTTPS and the www redirect belong to the proxy in front.
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /site/.output/public /usr/share/nginx/html
 EXPOSE 8080
