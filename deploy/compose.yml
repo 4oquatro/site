@@ -1,7 +1,7 @@
 # Written by CI from deploy/production on the main branch. Change it there, never on this branch.
 services:
   site:
-    image: ghcr.io/4oquatro/site@sha256:8e054f4f386c9138b7d0086be6661905d82b1e696df811c5d3c55a11fb08288a
+    image: ghcr.io/4oquatro/site@sha256:0470b441d77629bacda53932883376903110a44ce785ec61df13d5216941f2ee
     container_name: site-4o4
     restart: unless-stopped
     read_only: true
