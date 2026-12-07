@@ -88,7 +88,7 @@ The home (`app/pages/index.vue`) has two versions that differ in the opening and
 
 Every Analytics event carries `home_version`. To compare the versions in GA4, register it once as an event-scoped custom dimension (Admin, Custom definitions).
 
-`utm_*` labels in the address are kept for the visit and handed to the Cal.com calendar, so a booking records its campaign.
+`utm_*` labels in the address are kept for the visit and handed to the Cal.com calendar, so a booking records its campaign. The version of the home goes with them as `utm_term` (`home-1` or `home-2`), in the calendar on the page and in the link that opens it in a new tab, so Cal.com shows the version on each booking.
 
 The clients section (`ClientsSection.vue`) holds example logos and an example testimonial, so it only shows in development until there are real ones, each with the client's written permission.
 
