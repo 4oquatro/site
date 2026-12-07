@@ -5,13 +5,11 @@ import { posts } from '@/blog'
 import PostList from '@/components/PostList.vue'
 import SButton from '@/components/SButton.vue'
 import CasesSection from '@/sections/CasesSection.vue'
-import CertificateSection from '@/sections/CertificateSection.vue'
 import ContactBrief from '@/sections/ContactBrief.vue'
 import ContactCalendar from '@/sections/ContactCalendar.vue'
 import DoubtsSection from '@/sections/DoubtsSection.vue'
 import HeroCentered from '@/sections/HeroCentered.vue'
 import HeroFlow from '@/sections/HeroFlow.vue'
-import KevinSection from '@/sections/KevinSection.vue'
 import SectorRisks from '@/sections/SectorRisks.vue'
 import StepsSection from '@/sections/StepsSection.vue'
 import StopCost from '@/sections/StopCost.vue'
@@ -36,6 +34,7 @@ if (sector) {
     title: sector.title,
     description: sector.description,
     path: `/para/${sector.slug}`,
+    card: sector.card,
     data: [
       organization,
       { '@type': 'Service', name: `Cibersegurança para ${sector.name}`, serviceType: 'Consultoria de cibersegurança', description: sector.description, audience: { '@type': 'BusinessAudience', name: sector.name }, provider: { '@id': organization['@id'] } },
@@ -50,11 +49,9 @@ if (sector) {
     <div v-if="only !== '2'" class="home-1"><HeroCentered :kicker="`Para ${sector.name}`" :headline="sector.headline" :lead="sector.lead" /></div>
     <div v-if="only !== '1'" class="home-2"><HeroFlow :kicker="`Para ${sector.name}`" :headline="sector.headline" :lead="sector.lead" /></div>
     <SectorRisks :sector="sector" />
-    <StepsSection />
-    <KevinSection :questions="sector.questions" />
+    <StepsSection brief />
     <StopCost v-if="sector.stopCost" :cost="sector.stopCost" />
     <CasesSection :cases="sector.cases" />
-    <CertificateSection />
     <DoubtsSection :doubts="sector.doubts" />
     <section v-if="reading.length" class="mx-auto w-full max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
       <div class="flex flex-wrap items-end justify-between gap-6">

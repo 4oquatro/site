@@ -4,20 +4,16 @@ import PixelDigit from '@/components/PixelDigit.vue'
 import SButton from '@/components/SButton.vue'
 import { digits } from '@/kevin/pixels'
 import { site } from '@/site'
+import { stepsInShort } from '@/steps'
 
 /** The opening of home version 2. Same words and buttons as version 1; here the process is the picture: four steps down a staircase, joined by a line that draws itself once. */
 /** The words change on a page written for one sector. */
 withDefaults(defineProps<{ kicker?: string; headline?: string; lead?: string }>(), {
   headline: 'Veja por onde um golpe pode entrar na sua empresa.',
-  lead: 'Cibersegurança para pequenas e médias empresas, contra e-mail falso, senha vazada e boleto trocado.',
+  lead: 'Cibersegurança para empresas de 20 a 150 pessoas, contra e-mail falso, senha vazada e conta invadida.',
 })
 
-const steps = [
-  { name: 'Diagnóstico', what: 'Mapeamos a infraestrutura e tentamos invadir, com autorização.' },
-  { name: 'Correção', what: 'O que foi encontrado é corrigido, junto com o seu TI.' },
-  { name: 'Treinamento', what: 'O time aprende a reconhecer um golpe.' },
-  { name: 'Monitoramento', what: 'Seguimos acompanhando depois.' },
-]
+const steps = stepsInShort
 </script>
 
 <template>
@@ -32,7 +28,7 @@ const steps = [
           <SButton :href="site.talkHere" variant="primary" size="lg">{{ site.cta }}</SButton>
           <SButton href="/kevin" size="lg">Conhecer o Kevin</SButton>
         </div>
-        <p class="mt-4 text-sm text-fg-muted">{{ site.ctaNote }}</p>
+        <p class="mt-4 max-w-lg text-sm text-fg-muted">{{ site.ctaExplained }}</p>
       </div>
 
       <ol class="flow lg:col-span-6">

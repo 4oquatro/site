@@ -126,6 +126,7 @@ function ask(question: string) {
                   <span class="col-start-2 flex items-center gap-2 text-sm font-medium sm:col-start-3" :class="toneText[row.tone]"><ToneIcon :tone="row.tone" size="sm" />{{ row.word }}</span>
                 </li>
               </ul>
+              <p class="mt-3 text-sm text-fg-subtle">Cada item mostra quantos pontos tira da nota de 0 a 100.</p>
             </div>
           </div>
 

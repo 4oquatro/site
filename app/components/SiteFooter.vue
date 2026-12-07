@@ -52,7 +52,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-red
     <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <Wordmark class="h-9" />
-        <p class="display mt-6 max-w-sm text-2xl">Cibersegurança para pequenas e médias empresas.</p>
+        <p class="display mt-6 max-w-sm text-2xl">Cibersegurança para empresas de 20 a 150 pessoas.</p>
         <a :href="`mailto:${site.email}`" class="mt-6 inline-flex h-11 items-center font-mono text-sm text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>
       </div>
       <nav v-for="group in groups" :key="group.title" :aria-label="group.title" class="lg:col-span-2">

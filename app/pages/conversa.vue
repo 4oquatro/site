@@ -9,6 +9,7 @@ usePage({
   title: 'Peça o Raio-X da 4o4',
   description: 'Raio-X da 4o4: 30 minutos, por vídeo, sem custo e sem compromisso. Depois, até 3 pontos de atenção e o próximo passo. Escolha o dia e o horário.',
   path: '/conversa',
+  card: { file: 'og-raio-x.png', alt: '4o4. Peça o seu Raio-X. 30 minutos, por vídeo, sem custo. Até 3 pontos de atenção da sua empresa.' },
   data: [organization],
 })
 

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" shape-rendering="crispEdges">
-<rect width="1200" height="630" fill="#bf0013"/>
-<g fill="#8f000e"><rect x="830" y="-110" width="170" height="170"/><rect x="1170" y="-110" width="170" height="170"/><rect x="830" y="60" width="170" height="170"/><rect x="1170" y="60" width="170" height="170"/><rect x="830" y="230" width="170" height="170"/><rect x="1000" y="230" width="170" height="170"/><rect x="1170" y="230" width="170" height="170"/><rect x="1170" y="400" width="170" height="170"/><rect x="1170" y="570" width="170" height="170"/></g>
-<g fill="#fff" font-family="Archivo" font-weight="600" font-stretch="expanded" font-size="68" letter-spacing="-1.5" shape-rendering="auto">
-<text x="72" y="170">Veja por onde um</text><text x="72" y="248">golpe pode entrar</text><text x="72" y="326">na sua empresa.</text></g>
-<g transform="translate(72 486) scale(12)" fill="#fff"><path d="M0 0h2v1h-2zM4 0h2v1h-2zM7 0h6v1h-6zM14 0h2v1h-2zM18 0h2v1h-2zM0 1h2v1h-2zM4 1h2v1h-2zM7 1h6v1h-6zM14 1h2v1h-2zM18 1h2v1h-2zM0 2h6v1h-6zM7 2h2v1h-2zM11 2h2v1h-2zM14 2h6v1h-6zM0 3h6v1h-6zM7 3h2v1h-2zM11 3h2v1h-2zM14 3h6v1h-6zM4 4h2v1h-2zM7 4h6v1h-6zM18 4h2v1h-2zM4 5h2v1h-2zM7 5h6v1h-6zM18 5h2v1h-2z"/></g>
-<text x="352" y="552" fill="#fff" font-family="Archivo" font-weight="500" font-size="24" shape-rendering="auto">Cibersegurança para pequenas e médias empresas</text>
-</svg>

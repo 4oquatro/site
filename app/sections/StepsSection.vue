@@ -3,17 +3,25 @@ import { RouterLink } from 'vue-router'
 import PixelDigit from '@/components/PixelDigit.vue'
 import SButton from '@/components/SButton.vue'
 import { site } from '@/site'
+import { stepsInShort } from '@/steps'
 
 /**
  * A line of pixels links four equal nodes: across on a wide screen, down on a narrow one.
  * It draws itself the first time it enters the screen, and runs on past the last node: monitoring does not end.
- * A band over the nodes says which is the Diagnóstico and which three are the Programa.
+ * A band over the last three nodes says that they are the Programa; the first, the Diagnóstico, stands alone.
+ * `brief` gives each step one line, on a page that has its own subject and links to the whole of it.
  */
-const steps = [
+defineProps<{ brief?: boolean }>()
+const steps: { name: string; lead: string; items: string[]; notes?: string[] }[] = [
   {
     name: 'Diagnóstico',
     lead: 'Com escopo fechado e autorização por escrito. Você sabe onde está e quanto custa corrigir antes de decidir.',
-    items: ['Defesa: levantamento de toda a infraestrutura', 'Teste: invasão autorizada', 'Nota de 0 a 100, achados por ordem de importância e o risco em reais', 'Quanto custa corrigir'],
+    items: ['Levantamento de computadores, contas, e-mail e acessos', 'Teste de invasão, com escopo combinado e autorização por escrito', 'Nota de 0 a 100, os problemas por ordem de importância e quanto cada um pode custar em reais', 'Quanto custa corrigir'],
+    notes: [
+      'Combinamos antes o que será testado, quando e com quem do seu TI.',
+      'O valor é combinado no Raio-X, antes de qualquer compromisso.',
+      'Assinando o Programa em até 30 dias da entrega do Diagnóstico, o valor dele é abatido por inteiro.',
+    ],
   },
   {
     name: 'Correção',
@@ -23,12 +31,12 @@ const steps = [
   {
     name: 'Treinamento do time',
     lead: 'Quem trabalha na empresa aprende a reconhecer um golpe.',
-    items: ['Palestras', 'Treinamentos', 'Campanhas de golpe simulado', 'Cursos (em preparação)'],
+    items: ['Palestras', 'Treinamentos', 'Campanhas de golpe simulado'],
   },
   {
     name: 'Monitoramento',
-    lead: 'A defesa e os testes continuam durante o contrato.',
-    items: ['Defesa monitorando a rede', 'Novos testes de invasão, no calendário combinado', 'Acesso à Plataforma 4o4 (em preparação)', 'Campanhas e cursos novos ao longo do contrato (cursos em preparação)'],
+    lead: 'O acompanhamento e os testes continuam durante o contrato.',
+    items: ['Acompanhamento da rede e dos acessos durante o contrato', 'Novos testes de invasão, no calendário combinado', 'Novas campanhas de golpe simulado ao longo do contrato'],
   },
 ]
 </script>
@@ -53,24 +61,31 @@ const steps = [
       </svg>
 
       <li v-for="(step, index) in steps" :key="step.name" class="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-14 lg:block lg:pb-0" :style="{ '--n': index }">
-        <!-- The band: one piece for the Diagnóstico, one running over the three parts of the Programa (on a narrow screen, over its first). -->
+        <!-- The band runs over the three parts of the Programa (on a narrow screen, over its first). Over the Diagnóstico it only keeps the place, on a wide screen. -->
         <p
           class="band col-span-2 mb-6 flex h-9 items-center px-3 font-mono text-xs"
-          :class="[index === 0 ? 'border border-line-strong bg-canvas text-fg' : 'bg-brand text-on-brand', (index === 1 || index === 2) && 'lg:-mr-9', index > 1 && 'max-lg:hidden']"
-          :aria-hidden="index > 1 || undefined"
+          :class="[index === 0 ? 'max-lg:hidden' : 'bg-brand text-on-brand', (index === 1 || index === 2) && 'lg:-mr-9', index > 1 && 'max-lg:hidden']"
+          :aria-hidden="index !== 1 || undefined"
         >
-          <span v-if="index < 2">{{ index === 0 ? 'Diagnóstico' : 'Programa 4o4' }}</span>
+          <span v-if="index === 1">Programa 4o4 · etapas 2 a 4</span>
         </p>
         <span class="node grid size-10 place-items-center bg-brand text-on-brand">
           <PixelDigit :digit="String(index + 1)" class="h-5" />
         </span>
         <div class="body lg:mt-8">
           <p class="font-mono text-xs text-fg-subtle">etapa 0{{ index + 1 }}</p>
-          <h3 class="display mt-2 text-3xl lg:min-h-[2lh] lg:text-2xl">{{ step.name }}</h3>
-          <p class="mt-3 text-fg-muted lg:min-h-[4lh] xl:min-h-[3lh]">{{ step.lead }}</p>
-          <ul class="mt-6 border-b border-line">
-            <li v-for="item in step.items" :key="item" class="border-t border-line py-3">{{ item }}</li>
-          </ul>
+          <template v-if="brief">
+            <h3 class="display mt-2 text-3xl lg:text-2xl">{{ stepsInShort[index]!.name }}</h3>
+            <p class="mt-3 text-fg-muted">{{ stepsInShort[index]!.what }}</p>
+          </template>
+          <template v-else>
+            <h3 class="display mt-2 text-3xl lg:min-h-[2lh] lg:text-2xl">{{ step.name }}</h3>
+            <p class="mt-3 text-fg-muted lg:min-h-[4lh] xl:min-h-[3lh]">{{ step.lead }}</p>
+            <ul class="mt-6 border-b border-line">
+              <li v-for="item in step.items" :key="item" class="border-t border-line py-3">{{ item }}</li>
+            </ul>
+            <p v-for="note in step.notes" :key="note" class="mt-3 text-sm text-fg-muted">{{ note }}</p>
+          </template>
         </div>
       </li>
     </ol>
@@ -80,7 +95,8 @@ const steps = [
         Qualquer teste só acontece com autorização por escrito.
       </p>
       <div v-reveal="1" class="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-6 lg:justify-end">
-        <p class="text-sm text-fg-subtle">
+        <SButton v-if="brief" href="/#etapas" variant="ghost">Como a 4o4 trabalha</SButton>
+        <p v-else class="text-sm text-fg-subtle">
           Para começar sem compromisso, peça o Raio-X. Ou
           <RouterLink to="/kevin" class="text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg">conheça o Kevin</RouterLink>.
         </p>

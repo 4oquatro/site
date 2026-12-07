@@ -12,7 +12,7 @@ import { site } from '@/site'
 /** The words change on a page written for one sector. */
 withDefaults(defineProps<{ kicker?: string; headline?: string; lead?: string }>(), {
   headline: 'Veja por onde um golpe pode entrar na sua empresa.',
-  lead: 'Cibersegurança para pequenas e médias empresas, contra e-mail falso, senha vazada e boleto trocado.',
+  lead: 'Cibersegurança para empresas de 20 a 150 pessoas, contra e-mail falso, senha vazada e conta invadida.',
 })
 
 const SCORE = '62'
@@ -35,7 +35,7 @@ const toneText = { success: 'text-success', warning: 'text-warning', danger: 'te
         <SButton :href="site.talkHere" variant="primary" size="lg">{{ site.cta }}</SButton>
         <SButton href="/kevin" size="lg">Conhecer o Kevin</SButton>
       </div>
-      <p class="mt-4 text-sm text-fg-muted">{{ site.ctaNote }}</p>
+      <p class="mt-4 max-w-lg text-sm text-fg-muted">{{ site.ctaExplained }}</p>
 
       <!-- The sheet fills what is left of the screen and goes 5rem past the edge, where the section cuts it. -->
       <div class="rise relative mt-14 -mb-20 flex w-full max-w-4xl flex-1 flex-col lg:mt-16">

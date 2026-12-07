@@ -33,9 +33,10 @@ const plans = [
 ]
 
 usePage({
-  title: 'Kevin — o agente de cibersegurança da 4o4 para a sua empresa',
+  title: 'Kevin — o assistente de cibersegurança com inteligência artificial da 4o4',
   description: 'O Kevin vigia o domínio, o e-mail e o site da empresa, confere boleto, Pix e mensagens suspeitas, avisa sobre senhas vazadas e explica tudo sem jargão. Gratuito no plano Free.',
   path: '/kevin',
+  card: { file: 'og-kevin.png', alt: '4o4. Sou o Kevin. Assistente de cibersegurança com inteligência artificial, da 4o4.' },
   data: [
     organization,
     {
@@ -45,7 +46,7 @@ usePage({
       applicationCategory: 'SecurityApplication',
       operatingSystem: 'Web',
       url: `${SITE_URL}/kevin`,
-      description: 'Agente de cibersegurança para pequenas e médias empresas: nota de segurança, monitor de vazamentos, verificador de mensagem, boleto e Pix, saúde do domínio e do site, alertas de marca e modo incidente.',
+      description: 'Assistente de cibersegurança com inteligência artificial para pequenas e médias empresas: nota de segurança, monitor de vazamentos, verificador de mensagem, boleto e Pix, saúde do domínio e do site, alertas de marca e modo incidente.',
       publisher: { '@id': organization['@id'] },
     },
   ],
@@ -64,7 +65,7 @@ usePage({
         </p>
         <h1 class="display mt-6 text-[clamp(4rem,13vw,10rem)] leading-[0.95]">Sou o Kevin.</h1>
         <p class="mt-8 max-w-xl text-xl text-fg-muted">
-          Fico de olho na segurança da sua empresa o tempo todo. Vigio o domínio, o e-mail e o site, confiro mensagens e pagamentos suspeitos, aviso quando algo aparece e explico o que fazer.
+          Sou o assistente de cibersegurança com inteligência artificial da 4o4. Fico de olho na segurança da sua empresa o tempo todo. Vigio o domínio, o e-mail e o site, confiro mensagens e pagamentos suspeitos, aviso quando algo aparece e explico o que fazer.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <SButton v-if="site.kevinUrl" :href="site.kevinUrl" variant="primary" size="lg">Abrir o Kevin</SButton>

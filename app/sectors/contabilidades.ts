@@ -5,6 +5,7 @@ const sector: Sector = {
   name: 'contabilidades',
   title: 'Cibersegurança para contabilidades — 4o4',
   description: 'Um escritório contábil guarda certificados, folha e acessos de dezenas de empresas. Comece pelo Raio-X da 4o4, sem custo.',
+  card: { file: 'og-contabilidades.png', alt: '4o4. Segurança para a contabilidade que guarda os dados de dezenas de empresas. Cibersegurança para escritórios de contabilidade.' },
   headline: 'Segurança para a contabilidade que guarda os dados de dezenas de empresas.',
   lead: 'Um escritório contábil tem certificado digital, folha e acesso a portais de muitos clientes ao mesmo tempo. Comece pelo Raio-X.',
   pains: [
@@ -50,7 +51,7 @@ const sector: Sector = {
   doubts: [
     { say: '"Meu sistema contábil já é em nuvem."', answer: 'O sistema pode estar bem cuidado. O que costuma ficar aberto é o que está em volta dele: o e-mail, as senhas dos portais e os certificados nas máquinas.' },
     { say: '"Somos um escritório pequeno."', answer: 'O interesse não é no escritório, é nos clientes dele. Uma contabilidade de dez pessoas guarda dados de dezenas de empresas.' },
-    { say: '"Isso serve para mostrar aos meus clientes?"', answer: 'Ao fim do Programa a empresa recebe o Certificado 4o4, com uma página pública que o cliente pode conferir. Ele diz que o escritório concluiu o Programa, não que é à prova de ataque.' },
+    { say: '"Isso serve para mostrar aos meus clientes?"', answer: 'Ao fim do Programa, o escritório recebe o Selo 4o4, com uma página pública que o cliente pode conferir. Ele diz que o escritório concluiu o Programa, não que é à prova de ataque.' },
   ],
   cases: [],
 }
