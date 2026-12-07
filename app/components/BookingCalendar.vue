@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { track } from '@/analytics'
+import SButton from '@/components/SButton.vue'
 import { theme, type Theme } from '@/theme'
 
 /**
@@ -15,6 +16,20 @@ const props = withDefaults(defineProps<{ url: string; look?: Theme; name?: strin
 const look = computed(() => props.look ?? theme.value)
 const box = ref<HTMLElement>()
 const ready = ref(false)
+/**
+ * Cal.com does not always answer. After `WAIT`, or when it says the link failed, the block stops holding the calendar's
+ * place and offers the same agenda in a tab of its own. If the calendar arrives after all, it takes the place back.
+ */
+const WAIT = 8000
+const late = ref(false)
+const stalled = computed(() => late.value && !ready.value)
+let waiting: ReturnType<typeof setTimeout> | undefined
+function giveUp() {
+  if (ready.value || late.value) return
+  late.value = true
+  track('agenda_demorou')
+}
+onBeforeUnmount(() => clearTimeout(waiting))
 const SCRIPT = 'https://app.cal.com/embed/embed.js'
 
 type CalApi = ((...args: unknown[]) => void) & { q?: unknown[]; ns?: Record<string, CalApi>; loaded?: boolean }
@@ -65,6 +80,8 @@ function show() {
   dress()
   watch(look, dress)
   space('on', { action: 'linkReady', callback: () => (ready.value = true) })
+  space('on', { action: 'linkFailed', callback: giveUp })
+  waiting = setTimeout(giveUp, WAIT)
   space('on', { action: 'bookingSuccessful', callback: () => track('conversa_marcada') })
 }
 </script>
@@ -73,14 +90,18 @@ function show() {
   <div>
     <!-- The space is held at the calendar's final height (stacked on a phone, side by side from md up),
          so nothing below moves and no scrollbar flashes while Cal.com grows its frame. -->
-    <div class="relative min-h-[59rem] overflow-hidden md:min-h-[36rem]">
-      <!-- Shows while Cal.com answers. -->
-      <p v-if="!ready" class="absolute inset-x-0 top-0 font-mono text-sm text-fg-subtle">Abrindo a agenda…</p>
-      <div ref="box" class="relative w-full" />
+    <div class="relative overflow-hidden" :class="{ 'min-h-[59rem] md:min-h-[36rem]': !stalled }">
+      <!-- Shows while Cal.com answers, and gains a way out when it takes too long. -->
+      <div v-if="!ready" role="status" :class="{ 'absolute inset-x-0 top-0': !stalled }">
+        <p class="font-mono text-sm text-fg-subtle">Abrindo a agenda…</p>
+        <SButton v-if="stalled" :href="url" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
+      </div>
+      <!-- Kept at its width while it waits out of sight, so a calendar that arrives late is laid out right. -->
+      <div ref="box" class="relative w-full" :class="{ 'h-0 overflow-hidden': stalled }" />
     </div>
     <p class="mt-4 text-sm text-fg-subtle">
       A agenda é do Cal.com.
-      <a :href="url" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Abrir em outra aba</a>
+      <a v-if="!stalled" :href="url" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Abrir em outra aba</a>
     </p>
   </div>
 </template>

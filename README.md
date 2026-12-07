@@ -80,7 +80,7 @@ The badges are image files in `public/selos` (one SVG and one PNG per type). The
 
 ## Metrics
 
-Nothing is counted before the visitor clicks "Aceitar". Events: `page_view`, `dominio_enviado`, `ir_para_conversa`, `ir_para_contato`, `contato_email`, `contato_whatsapp`, `agendar_conversa`, `conversa_marcada`, `abrir_kevin`, `ver_pagina_kevin`. An e-mail opened from a sector page carries the sector in its subject.
+Nothing is counted before the visitor clicks "Aceitar". Events: `page_view`, `dominio_enviado`, `ir_para_conversa`, `ir_para_contato`, `contato_email`, `contato_whatsapp`, `agendar_conversa`, `conversa_marcada`, `agenda_demorou`, `abrir_kevin`, `ver_pagina_kevin`. An e-mail opened from a sector page carries the sector in its subject.
 
 ## Home under test
 
