@@ -13,12 +13,20 @@ export const organization = {
   description: 'Consultoria de cibersegurança para pequenas e médias empresas.',
 }
 
+/** The card a pasted link shows: a 1200×630 PNG in `public`, and its words for whoever cannot see it. A page without its own shows the site's. */
+export interface Card {
+  file: string
+  alt: string
+}
+const SITE_CARD: Card = { file: 'og.png', alt: '4o4. Veja por onde um golpe pode entrar na sua empresa. Cibersegurança para empresas de 20 a 150 pessoas.' }
+
 /**
  * What a search engine and a shared link read about a page: title, description, its one true address,
  * and, when given, structured data. Every page calls this once.
  */
-export function usePage(page: { title: string; description: string; path: string; type?: 'website' | 'article'; published?: string; modified?: string; data?: object[]; index?: boolean }) {
+export function usePage(page: { title: string; description: string; path: string; type?: 'website' | 'article'; published?: string; modified?: string; data?: object[]; index?: boolean; card?: Card }) {
   const url = `${SITE_URL}${page.path}`
+  const card = page.card ?? SITE_CARD
   useHead({
     title: page.title,
     meta: [
@@ -30,11 +38,10 @@ export function usePage(page: { title: string; description: string; path: string
       { property: 'og:url', content: url },
       { property: 'og:title', content: page.title },
       { property: 'og:description', content: page.description },
-      // The card a pasted link shows. Drawn in app/assets/brand/og.svg and exported to public/og.png.
-      { property: 'og:image', content: `${SITE_URL}/og.png` },
+      { property: 'og:image', content: `${SITE_URL}/${card.file}` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: '4o4: segurança para a sua empresa, com escopo, prazo e preço fechados.' },
+      { property: 'og:image:alt', content: card.alt },
       { name: 'twitter:card', content: 'summary_large_image' },
       ...(page.published ? [{ property: 'article:published_time', content: page.published }, { property: 'article:modified_time', content: page.modified ?? page.published }] : []),
     ],

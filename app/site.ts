@@ -10,6 +10,8 @@ export const site = {
   /** The one invitation of the site: a free 30-minute call, after which the company gets up to three points of attention. */
   cta: 'Pedir Raio-X',
   ctaNote: '30 minutos, por vídeo, sem custo e sem compromisso.',
+  /** Under the buttons of the first screen: what the Raio-X is and what comes out of it. */
+  ctaExplained: 'Raio-X: uma conversa de 30 minutos, por vídeo e sem custo. Em até 5 dias úteis, você recebe até 3 pontos de atenção da sua empresa e o próximo passo.',
   /** Shown in the footer only, and not on Kevin's page: Kevin does not say where the 4o4 is from. */
   city: 'Nova Petrópolis, RS',
   /** Link of the scheduling page (Cal.com, Calendly or Google Calendar). Empty leaves the buttons pointing at the contact block. */

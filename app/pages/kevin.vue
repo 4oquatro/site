@@ -17,7 +17,7 @@ const does = [
   { title: 'Digo se uma mensagem é golpe.', detail: 'Cole o texto, o link ou o e-mail, ou anexe um print. Eu marco os sinais no próprio conteúdo e explico o porquê.' },
   { title: 'Confiro o boleto e o Pix antes de você pagar.', detail: 'Mostro quem recebe de verdade e o que não bate. Não digo "pode pagar": digo o que encontrei.' },
   { title: 'Vejo se dá para mandar e-mail no seu nome.', detail: 'Confiro a proteção do domínio contra falsificação e deixo pronto o que pedir ao TI.' },
-  { title: 'Fico de olho no seu site.', detail: 'Se está no ar, se o certificado está em dia e se algum código estranho apareceu na página.' },
+  { title: 'Fico de olho no seu site.', detail: 'Se está no ar, se o cadeado de segurança está em dia e se algum código estranho apareceu na página.' },
   { title: 'Procuro quem está usando a sua marca.', detail: 'Domínios parecidos recém-registrados, perfis e anúncios falsos com o nome da empresa.' },
   { title: 'Guardo tudo numa linha do tempo.', detail: 'O que encontrei, quando, e um resumo do mês para você mostrar a um sócio ou a um cliente.' },
 ]
@@ -33,9 +33,10 @@ const plans = [
 ]
 
 usePage({
-  title: 'Kevin — o agente de cibersegurança da 4o4 para a sua empresa',
-  description: 'O Kevin vigia o domínio, o e-mail e o site da empresa, confere boleto, Pix e mensagens suspeitas, avisa sobre senhas vazadas e explica tudo sem jargão. Gratuito no plano Free.',
+  title: 'Kevin — o assistente de cibersegurança com inteligência artificial da 4o4',
+  description: 'O Kevin olha o domínio, o e-mail e o site da empresa, confere mensagens suspeitas, avisa sobre senhas vazadas e explica tudo sem jargão. Gratuito no plano Free.',
   path: '/kevin',
+  card: { file: 'og-kevin.png', alt: '4o4. Sou o Kevin. Assistente de cibersegurança com inteligência artificial, da 4o4.' },
   data: [
     organization,
     {
@@ -45,7 +46,7 @@ usePage({
       applicationCategory: 'SecurityApplication',
       operatingSystem: 'Web',
       url: `${SITE_URL}/kevin`,
-      description: 'Agente de cibersegurança para pequenas e médias empresas: nota de segurança, monitor de vazamentos, verificador de mensagem, boleto e Pix, saúde do domínio e do site, alertas de marca e modo incidente.',
+      description: 'Assistente de cibersegurança com inteligência artificial para pequenas e médias empresas: nota de segurança, monitor de vazamentos, verificador de mensagem, boleto e Pix, saúde do domínio e do site, alertas de marca e modo incidente.',
       publisher: { '@id': organization['@id'] },
     },
   ],
@@ -64,7 +65,7 @@ usePage({
         </p>
         <h1 class="display mt-6 text-[clamp(4rem,13vw,10rem)] leading-[0.95]">Sou o Kevin.</h1>
         <p class="mt-8 max-w-xl text-xl text-fg-muted">
-          Fico de olho na segurança da sua empresa o tempo todo. Vigio o domínio, o e-mail e o site, confiro mensagens e pagamentos suspeitos, aviso quando algo aparece e explico o que fazer.
+          Sou o assistente de cibersegurança com inteligência artificial da 4o4. Fico de olho na segurança da sua empresa o tempo todo. Vigio o domínio, o e-mail e o site, confiro mensagens e pagamentos suspeitos, aviso quando algo aparece e explico o que fazer.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <SButton v-if="site.kevinUrl" :href="site.kevinUrl" variant="primary" size="lg">Abrir o Kevin</SButton>

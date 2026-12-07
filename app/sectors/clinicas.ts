@@ -4,9 +4,10 @@ import type { Sector } from '.'
 const sector: Sector = {
   name: 'clínicas',
   title: 'Cibersegurança para clínicas e consultórios — 4o4',
-  description: 'Prontuários e exames são dados sensíveis pela LGPD, e a agenda também pede cuidado. Comece pelo Raio-X da 4o4, sem custo.',
+  description: 'Prontuários e exames são dados sensíveis pela LGPD. Comece pelo Raio-X da 4o4, sem custo.',
+  card: { file: 'og-clinicas.png', alt: '4o4. Segurança para a clínica que guarda dados de saúde de cada paciente. Cibersegurança para clínicas e consultórios.' },
   headline: 'Segurança para a clínica que guarda dados de saúde de cada paciente.',
-  lead: 'Prontuários e exames são dados que a LGPD trata como sensíveis. A agenda também pede cuidado. Comece pelo Raio-X.',
+  lead: 'Prontuários e exames são dados que a LGPD trata como sensíveis. Comece pelo Raio-X.',
   pains: [
     'Agenda fora do ar',
     'WhatsApp da recepção clonado',

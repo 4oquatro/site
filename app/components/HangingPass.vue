@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import type { CertificateType } from '@/certificates'
 import { passes } from '@/certificates/pass'
 import PassCard from './PassCard.vue'
@@ -12,7 +12,6 @@ import PassCard from './PassCard.vue'
  * integration (the speed is the difference from the last position), then the lengths are put back.
  */
 const props = withDefaults(defineProps<{ type: CertificateType; holder: string; validity: string; code: string; example?: boolean; standing?: boolean }>(), { standing: true })
-const id = useId()
 const stage = ref<HTMLElement>()
 const hang = ref<HTMLElement>()
 const band = ref<SVGPathElement>()
@@ -134,8 +133,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="stage" class="stage" :style="{ '--band': !standing ? '#8e8e93' : passes[props.type].band === '#0e0e10' ? '#bf0013' : passes[props.type].band }">
     <svg class="strap" aria-hidden="true">
-      <path :id="id" ref="band" class="band" />
-      <text dy="3.5"><textPath :href="`#${id}`" startOffset="8">404 · 404 · 404 · 404 · 404 · 404 · 404 · 404</textPath></text>
+      <path ref="band" class="band" />
     </svg>
     <div ref="hang" class="hang" :class="{ held }" @pointerdown="grab" @pointermove="drag" @pointerup="release" @pointercancel="release">
       <PassCard v-bind="props" />
@@ -164,11 +162,6 @@ onBeforeUnmount(() => {
   stroke: var(--band);
   stroke-width: 20;
   stroke-linejoin: round;
-}
-.strap text {
-  fill: #fff;
-  font: 700 10px var(--font-mono, ui-monospace, monospace);
-  letter-spacing: 0.08em;
 }
 /* At rest, before the script runs: straight down from the middle. */
 .hang {

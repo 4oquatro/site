@@ -25,8 +25,8 @@ const type = certificate && certificateTypes[certificate.type]
 const address = `${SITE_URL.replace('https://', '')}/certificado/${code}`
 
 usePage({
-  title: certificate ? `${type!.name}: ${certificate.holder} — Certificado 4o4` : 'Certificado não encontrado — 4o4',
-  description: 'Página de conferência de um certificado da 4o4.',
+  title: certificate ? `${type!.name}: ${certificate.holder} — Selo 4o4` : 'Selo não encontrado — 4o4',
+  description: 'Página de conferência de um selo da 4o4.',
   path: `/certificado/${code}`,
   index: false,
 })
@@ -40,9 +40,9 @@ const facts = computed(() =>
     : [],
 )
 const checking = [
-  { title: 'Olhe o endereço.', detail: `Esta página só é verdadeira em ${SITE_URL.replace('https://', '')}. Um crachá que leva a outro endereço não é da 4o4.` },
-  { title: 'Compare o nome.', detail: 'O nome acima precisa ser o da empresa ou da pessoa que mostrou o crachá a você.' },
-  { title: 'Leia o que foi verificado.', detail: 'O certificado vale para o que está escrito aqui, na data em que foi emitido. Nada além disso.' },
+  { title: 'Olhe o endereço.', detail: `Esta página só é verdadeira em ${SITE_URL.replace('https://', '')}. Um selo que leva a outro endereço não é da 4o4.` },
+  { title: 'Compare o nome.', detail: 'O nome acima precisa ser o da empresa ou da pessoa que mostrou o selo a você.' },
+  { title: 'Leia o que foi verificado.', detail: 'O selo vale para o que está escrito aqui, na data em que foi emitido. Nada além disso.' },
 ]
 const grounds = ['bg-white', 'bg-black', 'bg-[#1f4e79]']
 const copied = ref(false)
@@ -63,12 +63,12 @@ async function copy() {
       </RouterLink>
       <div class="mt-6 grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="flex items-center gap-3 text-sm text-fg-muted">Certificado 4o4 <ExampleTag v-if="certificate" /></p>
+          <p class="flex items-center gap-3 text-sm text-fg-muted">Selo 4o4 <ExampleTag v-if="certificate" /></p>
           <div class="mt-4 flex items-center gap-5">
             <ToneIcon :tone="state.tone" size="xl" />
             <h1 class="display text-5xl md:text-display">{{ state.word }}</h1>
           </div>
-          <p class="mt-6 max-w-xl text-xl text-fg-muted">{{ certificate?.example ? 'Exemplo: não é um certificado real. A página de um certificado de verdade aparece assim.' : state.line }}</p>
+          <p class="mt-6 max-w-xl text-xl text-fg-muted">{{ certificate?.example ? 'Exemplo: não é um selo real. A página de um selo de verdade aparece assim.' : state.line }}</p>
         </div>
 
         <!-- Third in the source so that on a narrow screen the pass comes right after the answer. -->
@@ -87,7 +87,7 @@ async function copy() {
               </li>
             </ul>
 
-            <h3 class="mt-10 text-sm font-medium">O que este certificado não diz</h3>
+            <h3 class="mt-10 text-sm font-medium">O que este selo não diz</h3>
             <p class="mt-3 max-w-xl text-fg-muted">
               Que {{ type.holder === 'pessoa' ? 'a pessoa nunca vai cair em um golpe' : 'a empresa é à prova de ataque' }}. Não é uma certificação oficial nem uma auditoria: é o registro do que a 4o4 verificou, na data de emissão.
             </p>
@@ -96,7 +96,7 @@ async function copy() {
         <!-- The pass of this certificate, hanging beside the answer. It loses its colour when the certificate no longer stands. -->
         <div v-if="certificate && type" class="max-lg:row-start-2 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
           <HangingPass :type="certificate.type" :holder="certificate.holder" :validity="`${status === 'valid' ? 'até' : 'era até'} ${formatDate(certificate.validUntil)}`" :code="certificate.code" :example="certificate.example" :standing="status === 'valid'" />
-          <p class="text-sm text-fg-subtle">Este é o crachá deste certificado. O nome, o prazo e o código nele têm de ser os desta página.</p>
+          <p class="text-sm text-fg-subtle">Este é o selo. O nome, o prazo e o código nele têm de ser os desta página.</p>
           <dl class="mt-6 border-b border-line font-mono text-xs">
             <div v-for="fact in facts" :key="fact.label" class="flex justify-between gap-4 border-t border-line py-3">
               <dt class="shrink-0 text-fg-subtle">{{ fact.label }}</dt>
@@ -144,14 +144,14 @@ async function copy() {
       <div v-else class="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-12">
         <div class="lg:col-span-6">
           <p class="font-mono text-sm text-fg-subtle">{{ code }}</p>
-          <p class="mt-4 max-w-xl text-lg text-fg-muted">Confira se o código foi digitado como está no crachá. Se alguém apresentou este código a você como um certificado da 4o4, desconfie e avise a gente.</p>
+          <p class="mt-4 max-w-xl text-lg text-fg-muted">Confira se o código foi digitado como está no selo. Se alguém apresentou este código a você como um selo da 4o4, desconfie e avise a gente.</p>
         </div>
         <CertificateField class="lg:col-span-5 lg:col-start-8" />
       </div>
 
       <p class="mt-16 text-fg-muted">
         Algo não bate com o que mostraram a você?
-        <a :href="`mailto:${site.email}?subject=${encodeURIComponent(`Certificado ${code}`)}`" class="font-mono text-sm text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>
+        <a :href="`mailto:${site.email}?subject=${encodeURIComponent(`Selo ${code}`)}`" class="font-mono text-sm text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>
       </p>
     </div>
   </section>

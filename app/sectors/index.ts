@@ -1,4 +1,5 @@
 import type { DemoAnswer } from '@/kevin/demo'
+import type { Card } from '@/seo'
 
 /**
  * A page of the site written for one line of business. One file per sector in this folder; the file name is the address
@@ -10,6 +11,8 @@ export interface Sector {
   /** What search engines and shared links show. */
   title: string
   description: string
+  /** The sector's own card for a pasted link. Leave out to show the site's. */
+  card?: Card
   /** First screen. */
   headline: string
   lead: string
@@ -22,7 +25,7 @@ export interface Sector {
   scams: { title: string; detail: string }[]
   /** What the 4o4 looks at first in a company like this. */
   focus: string[]
-  /** What the miniature of Kevin answers on this page. All made up, and tagged so. */
+  /** What the miniature of Kevin would answer on this page. Written, but shown nowhere since the demonstration left the sector pages. */
   questions: { question: string; answer: DemoAnswer }[]
   doubts: { say: string; answer: string }[]
   /** A sum the visitor does with their own numbers. Leave out to show none. On test. */

@@ -94,4 +94,4 @@ The clients section (`ClientsSection.vue`) holds example logos and an example te
 
 ## Share image
 
-`public/og.png` (1200×630), drawn in `app/assets/brand/og.svg`. Exporting again needs Archivo installed as a system font.
+The card a pasted link shows is a 1200×630 PNG in `public`: `og.png` for the site, and one of its own for Kevin (`og-kevin.png`), the Raio-X (`og-raio-x.png`) and each sector (`og-<sector>.png`). A page names its card in `usePage({ card })`; a sector, in its file. The images are exported by the brand side, not drawn in this repository.

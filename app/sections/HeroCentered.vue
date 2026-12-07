@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import BigPixels from '@/components/BigPixels.vue'
-import ExampleTag from '@/components/ExampleTag.vue'
 import PixelDigit from '@/components/PixelDigit.vue'
 import SButton from '@/components/SButton.vue'
 import ToneIcon, { type Tone } from '@/components/ToneIcon.vue'
@@ -12,14 +11,14 @@ import { site } from '@/site'
 /** The words change on a page written for one sector. */
 withDefaults(defineProps<{ kicker?: string; headline?: string; lead?: string }>(), {
   headline: 'Veja por onde um golpe pode entrar na sua empresa.',
-  lead: 'Cibersegurança para pequenas e médias empresas, contra e-mail falso, senha vazada e boleto trocado.',
+  lead: 'Cibersegurança para empresas de 20 a 150 pessoas, contra e-mail falso, senha vazada e conta invadida.',
 })
 
 const SCORE = '62'
 const findings: { title: string; tone: Tone; word: string }[] = [
   { title: 'Hoje alguém consegue mandar e-mail como se fosse vocês.', tone: 'danger', word: 'Perigo' },
   { title: 'Senhas de três contas deste domínio apareceram em vazamentos.', tone: 'warning', word: 'Atenção' },
-  { title: 'Seu site está no ar e o certificado está em dia.', tone: 'success', word: 'Tudo certo' },
+  { title: 'Seu site está no ar e o cadeado de segurança está em dia.', tone: 'success', word: 'Tudo certo' },
 ]
 const toneText = { success: 'text-success', warning: 'text-warning', danger: 'text-danger', neutral: 'text-fg-muted' }
 </script>
@@ -35,7 +34,7 @@ const toneText = { success: 'text-success', warning: 'text-warning', danger: 'te
         <SButton :href="site.talkHere" variant="primary" size="lg">{{ site.cta }}</SButton>
         <SButton href="/kevin" size="lg">Conhecer o Kevin</SButton>
       </div>
-      <p class="mt-4 text-sm text-fg-muted">{{ site.ctaNote }}</p>
+      <p class="mt-4 max-w-lg text-sm text-fg-muted">{{ site.ctaExplained }}</p>
 
       <!-- The sheet fills what is left of the screen and goes 5rem past the edge, where the section cuts it. -->
       <div class="rise relative mt-14 -mb-20 flex w-full max-w-4xl flex-1 flex-col lg:mt-16">
@@ -43,8 +42,7 @@ const toneText = { success: 'text-success', warning: 'text-warning', danger: 'te
         <div data-theme="light" class="relative flex flex-1 flex-col bg-surface text-left" role="img" aria-label="Exemplo de leitura do Kevin: nota 62 de 100 e três achados.">
           <div class="flex items-center gap-3 px-6 pt-6 sm:px-10 sm:pt-8">
             <KevinLogo label="" class="size-5" />
-            <span class="text-sm font-medium">Uma leitura do Kevin</span>
-            <ExampleTag class="ml-auto" />
+            <span class="text-sm font-medium">Exemplo de leitura do Kevin, nosso assistente com IA</span>
           </div>
           <div class="grid gap-x-12 gap-y-8 p-6 pt-6 sm:grid-cols-[9rem_1fr] sm:p-10 sm:pt-8">
             <div>

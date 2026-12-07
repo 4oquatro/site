@@ -17,7 +17,7 @@ defineProps<{ questions?: typeof suggestions }>()
         <h2 v-reveal class="display mt-4 text-4xl md:text-5xl">O Kevin detecta e explica. A 4o4 corrige.</h2>
       </div>
       <p v-reveal="1" class="max-w-xl self-end text-lg text-fg-muted lg:col-span-5">
-        O Kevin é o agente de cibersegurança da 4o4. Tudo acontece num campo só: você pergunta, cola ou anexa, e ele responde. Experimente aqui embaixo.
+        O Kevin é o assistente de cibersegurança com inteligência artificial da 4o4. Tudo acontece num campo só: você pergunta, cola ou anexa, e ele responde. Experimente aqui embaixo.
       </p>
     </div>
     <KevinStage v-reveal :questions="questions" class="mt-4" />

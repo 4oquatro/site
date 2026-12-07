@@ -44,7 +44,7 @@ function llms(pages: Page[]) {
   const isPost = (path: string) => /^\/blog\/[^/]+$/.test(path)
   return [
     '# 4o4\n',
-    '> Consultoria de cibersegurança para pequenas e médias empresas no Brasil. A entrada é o Raio-X, uma conversa de 30 minutos sem custo; depois vêm o Diagnóstico, de escopo e preço fechados, e o Programa. O Kevin é o agente de cibersegurança da 4o4.\n',
+    '> Consultoria de cibersegurança para pequenas e médias empresas no Brasil. A entrada é o Raio-X, uma conversa de 30 minutos sem custo; depois vêm o Diagnóstico, de escopo e preço fechados, e o Programa. O Kevin é o assistente de cibersegurança com inteligência artificial da 4o4.\n',
     group('Serviço', (path) => ['/', '/kevin', '/conversa'].includes(path)),
     group('Por setor', (path) => path.startsWith('/para/')),
     group('Blog', isPost),
