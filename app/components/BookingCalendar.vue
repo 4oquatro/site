@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { track } from '@/analytics'
+import { homeVersion } from '@/home'
 import SButton from '@/components/SButton.vue'
 import { site } from '@/site'
 import { theme, type Theme } from '@/theme'
@@ -70,22 +71,32 @@ function cal(): CalApi {
   return (host.Cal = api)
 }
 
-/** The utm_* labels the visitor arrived with (kept by app/analytics.ts), so Cal.com records them with the booking. */
-function campaign(): Record<string, string> {
+/**
+ * What Cal.com records with a booking: the utm_* labels the visitor arrived with (kept by app/analytics.ts), and the
+ * version of the home they were given, as `utm_term` (after the campaign's own term, when it has one). Cal.com keeps
+ * the five standard labels with no setup, so a booking made in a tab of its own counts for its version too.
+ */
+function labels(): Record<string, string> {
+  let campaign: Record<string, string> = {}
   try {
-    return JSON.parse(sessionStorage.getItem('4o4:utm') ?? '{}')
+    campaign = JSON.parse(sessionStorage.getItem('4o4:utm') ?? '{}')
   } catch {
-    return {}
+    // No labels, then.
   }
+  const term = [campaign.utm_term, homeVersion.value && `home-${homeVersion.value}`].filter(Boolean).join(' ')
+  return term ? { ...campaign, utm_term: term } : campaign
 }
+/** The agenda in a tab of its own, with the same labels. The plain address until the page runs. */
+const link = ref(props.url)
 
 onMounted(show)
 
 function show() {
+  link.value = `${props.url}?${new URLSearchParams(labels())}`
   const Cal = cal()
   Cal('init', props.name, { origin: 'https://cal.com' })
   const space = Cal.ns![props.name]
-  space('inline', { elementOrSelector: box.value, calLink: props.url.replace(/^https:\/\/cal\.com\//, ''), config: { layout: 'month_view', ...campaign() } })
+  space('inline', { elementOrSelector: box.value, calLink: props.url.replace(/^https:\/\/cal\.com\//, ''), config: { layout: 'month_view', ...labels() } })
   // The calendar wears the site's theme, dark or light, and follows it when the visitor switches.
   // The theme goes only through `ui`: one fixed in the link's config would win over every later change.
   const dress = () => space('ui', { theme: look.value, layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#bf0013' }, dark: { 'cal-brand': '#ff4d5e' } } })
@@ -107,7 +118,7 @@ function show() {
       <div v-if="!ready" role="status" :class="{ 'absolute inset-x-0 top-0': !stalled }">
         <p class="font-mono text-sm text-fg-subtle">{{ stalled ? 'A agenda não abriu aqui.' : 'Abrindo a agenda…' }}</p>
         <template v-if="stalled">
-          <SButton :href="url" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
+          <SButton :href="link" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
           <p class="mt-4 text-sm text-fg-muted">
             Se preferir, escreva para
             <a :href="`mailto:${site.email}`" class="font-mono text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>.
@@ -120,7 +131,7 @@ function show() {
     </div>
     <p class="mt-4 text-sm text-fg-subtle">
       A agenda é do Cal.com, o sistema de agendamento que usamos.
-      <a v-if="!stalled" :href="url" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Abrir em outra aba</a>
+      <a v-if="!stalled" :href="link" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Abrir em outra aba</a>
     </p>
   </div>
 </template>
