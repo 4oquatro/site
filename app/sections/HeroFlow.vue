@@ -4,25 +4,22 @@ import PixelDigit from '@/components/PixelDigit.vue'
 import SButton from '@/components/SButton.vue'
 import { digits } from '@/kevin/pixels'
 import { site } from '@/site'
+import { stepsInShort } from '@/steps'
 
 /** The opening of home version 2. Same words and buttons as version 1; here the process is the picture: four steps down a staircase, joined by a line that draws itself once. */
-/** The words change on a page written for one sector. */
-withDefaults(defineProps<{ kicker?: string; headline?: string; lead?: string }>(), {
+/** The words change on a page written for one sector. `bare` leaves the staircase out, on a page that shows the steps further down. */
+withDefaults(defineProps<{ kicker?: string; headline?: string; lead?: string; bare?: boolean }>(), {
   headline: 'Veja por onde um golpe pode entrar na sua empresa.',
-  lead: 'Cibersegurança para pequenas e médias empresas, contra e-mail falso, senha vazada e boleto trocado.',
+  lead: 'Cibersegurança para empresas de 20 a 150 pessoas, contra e-mail falso, senha vazada e conta invadida.',
 })
 
-const steps = [
-  { name: 'Diagnóstico', what: 'Mapeamos a infraestrutura e tentamos invadir, com autorização.' },
-  { name: 'Correção', what: 'O que foi encontrado é corrigido, junto com o seu TI.' },
-  { name: 'Treinamento', what: 'O time aprende a reconhecer um golpe.' },
-  { name: 'Monitoramento', what: 'Seguimos acompanhando depois.' },
-]
+const steps = stepsInShort
 </script>
 
 <template>
   <section class="relative overflow-hidden">
-    <BigPixels :rows="digits['4']" class="-right-[30%] -bottom-[12%] h-[70%] text-surface lg:-right-[6%] lg:h-[90%]" />
+    <!-- Without the staircase, on a narrow screen the big 4 would sit right behind the words: it stays out. -->
+    <BigPixels :rows="digits['4']" class="-right-[30%] -bottom-[12%] h-[70%] text-surface lg:-right-[6%] lg:h-[90%]" :class="{ 'max-lg:hidden': bare }" />
     <div class="relative mx-auto grid min-h-[90svh] w-full max-w-7xl items-center gap-x-16 gap-y-14 px-5 pt-28 pb-16 sm:px-10 lg:grid-cols-12 lg:py-24">
       <div class="lg:col-span-6">
         <p v-if="kicker" class="mb-4 text-sm font-medium text-fg-muted">{{ kicker }}</p>
@@ -32,10 +29,10 @@ const steps = [
           <SButton :href="site.talkHere" variant="primary" size="lg">{{ site.cta }}</SButton>
           <SButton href="/kevin" size="lg">Conhecer o Kevin</SButton>
         </div>
-        <p class="mt-4 text-sm text-fg-muted">{{ site.ctaNote }}</p>
+        <p class="mt-4 max-w-lg text-sm text-fg-muted">{{ site.ctaExplained }}</p>
       </div>
 
-      <ol class="flow lg:col-span-6">
+      <ol v-if="!bare" class="flow lg:col-span-6">
         <li v-for="(step, index) in steps" :key="step.name" class="step relative" :style="{ '--i': index }">
           <span v-if="index" class="elbow" aria-hidden="true" />
           <span v-if="index < steps.length - 1" class="drop" aria-hidden="true" />

@@ -9,6 +9,7 @@ usePage({
   title: 'Peça o Raio-X da 4o4',
   description: 'Raio-X da 4o4: 30 minutos, por vídeo, sem custo e sem compromisso. Depois, até 3 pontos de atenção e o próximo passo. Escolha o dia e o horário.',
   path: '/conversa',
+  card: { file: 'og-raio-x.png', alt: '4o4. Peça o seu Raio-X. 30 minutos, por vídeo, sem custo. Até 3 pontos de atenção da sua empresa.' },
   data: [organization],
 })
 
@@ -43,7 +44,7 @@ const calendar = { url: site.bookingUrl }
           <span class="text-lg">{{ step }}</span>
         </li>
       </ol>
-      <p class="mt-8 max-w-3xl text-lg text-fg-muted">O Raio-X olha de fora, só o que é público, sem custo; o Diagnóstico entra na empresa, mapeia a infraestrutura, testa a invasão com autorização e mostra quanto custa corrigir.</p>
+      <p class="mt-8 max-w-3xl text-lg text-fg-muted">O Raio-X olha de fora, só o que é público, e não tem custo. O Diagnóstico é a etapa paga: olha a empresa por dentro, faz o teste de invasão autorizado e mostra quanto custa corrigir.</p>
       <p class="mt-8 text-fg-muted">
         Prefere escrever?
         <a :href="`mailto:${site.email}`" class="font-mono text-sm text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>

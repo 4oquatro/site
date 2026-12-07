@@ -5,7 +5,7 @@ withDefaults(defineProps<{ doubts?: { say: string; answer: string }[] }>(), {
   doubts: () => [
   { say: '"Somos pequenos demais para isso."', answer: 'Muitos ataques são automáticos: o robô não escolhe por tamanho. E uma empresa pequena também é o caminho para chegar no cliente grande dela.' },
   { say: '"Meu TI já cuida."', answer: 'Ótimo. A 4o4 não substitui o TI: confere, com autorização, o que ele montou e ajuda a fechar o que faltar.' },
-  { say: '"Deve ser caro."', answer: 'O Raio-X não tem custo. Depois, cada passo tem preço e escopo fechados antes de começar. Assinando o Programa em até 30 dias da entrega do Diagnóstico, o valor dele é abatido por inteiro.' },
+  { say: '"Deve ser caro."', answer: 'O Raio-X não tem custo. Depois, cada passo tem preço e entregas combinados antes de começar. Se a empresa assinar o Programa em até 30 dias da entrega do Diagnóstico, o valor do Diagnóstico é abatido por inteiro.' },
   ],
 })
 </script>

@@ -23,7 +23,7 @@ const starts = [
       </li>
     </ul>
     <p v-reveal class="display mt-10 border-t border-line pt-10 text-3xl md:text-5xl lg:mt-0 lg:pt-16">
-      <span class="text-fg-subtle">Não é sobre tecnologia.</span> É sobre pessoas.
+      Quase sempre envolve uma pessoa.
     </p>
   </section>
 </template>

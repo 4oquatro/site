@@ -26,7 +26,7 @@ export const certificateTypes = {
     name: 'Programa 4o4',
     holder: 'empresa',
     attests: 'A empresa concluiu a correção, o novo teste e o treinamento do Programa 4o4, e segue com o contrato ativo.',
-    checked: ['Correção e novo teste de invasão concluídos.', 'Equipe treinada.', 'Contrato ativo: o certificado deixa de valer se ele for encerrado.'],
+    checked: ['Correção e novo teste de invasão concluídos.', 'Equipe treinada.', 'Contrato ativo: o selo deixa de valer se o contrato for encerrado.'],
     validity: 'enquanto o contrato durar',
   },
 } as const
@@ -71,8 +71,8 @@ export const statusOf = (certificate?: Certificate): CertificateStatus => (!cert
 
 /** Status is a glyph and a word, never colour alone. */
 export const statuses = {
-  valid: { tone: 'success', word: 'Válido.', line: 'Este certificado é verdadeiro e está em dia.' },
-  expired: { tone: 'warning', word: 'Vencido.', line: 'Este certificado é verdadeiro, mas o prazo dele acabou. Ele não diz mais nada sobre a empresa hoje.' },
-  revoked: { tone: 'danger', word: 'Revogado.', line: 'A 4o4 retirou este certificado antes do fim do prazo. Ele não vale mais.' },
-  unknown: { tone: 'danger', word: 'Não encontrado.', line: 'Não existe certificado da 4o4 com este código.' },
+  valid: { tone: 'success', word: 'Válido.', line: 'Este selo é verdadeiro e está em dia.' },
+  expired: { tone: 'warning', word: 'Vencido.', line: 'Este selo é verdadeiro, mas o prazo dele acabou. Ele não diz mais nada sobre a empresa hoje.' },
+  revoked: { tone: 'danger', word: 'Revogado.', line: 'A 4o4 retirou este selo antes do fim do prazo. Ele não vale mais.' },
+  unknown: { tone: 'danger', word: 'Não encontrado.', line: 'Não existe selo da 4o4 com este código.' },
 } as const

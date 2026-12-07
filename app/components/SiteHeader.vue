@@ -13,7 +13,7 @@ const links = [
   { to: '/#servico', label: 'Serviço' },
   { to: '/kevin', label: 'Kevin' },
   { to: '/blog', label: 'Blog' },
-  { to: '/certificado', label: 'Certificados' },
+  { to: '/certificado', label: 'Selos' },
 ]
 const route = useRoute()
 
