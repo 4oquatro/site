@@ -5,13 +5,13 @@ import { digits } from '@/kevin/pixels'
 
 const work = [
   { title: 'Preparamos as pessoas para reconhecer golpes.', detail: 'Treinamento, golpes simulados e um jeito simples de conferir um pagamento antes de pagar.' },
-  { title: 'Corrigimos o que o Diagnóstico mostra, dentro do escopo combinado.', detail: 'Acesso em dois passos, retirada de acessos de quem saiu da empresa, e-mail difícil de falsificar e backup que restaura de verdade.' },
+  { title: 'Corrigimos o que o Diagnóstico mostra, dentro do que foi combinado.', detail: 'Acesso em dois passos, retirada de acessos de quem saiu da empresa, e-mail difícil de falsificar e backup que restaura de verdade.' },
   { title: 'Acompanhamos no dia a dia.', detail: 'Monitoramento, novos testes e apoio quando alguma coisa acontece.' },
 ]
 /** Three kinds of work, each named by a plain verb that its line completes: the reader is not told the names the 4o4 gives them inside. */
 const teams = [
   { name: 'Olhamos', cells: ['bg-fg', 'bg-neutral-soft'], detail: 'Tudo o que a empresa usa: computadores, contas, e-mail e acessos.' },
-  { name: 'Testamos', cells: ['bg-neutral-soft', 'bg-brand'], detail: 'Se dá para entrar, sempre com autorização por escrito.' },
+  { name: 'Testamos', cells: ['bg-neutral-soft', 'bg-brand'], detail: 'Se alguém de fora conseguiria entrar nos sistemas da empresa, sempre com autorização por escrito.' },
   { name: 'Fechamos', cells: ['bg-fg', 'bg-brand'], detail: 'O que ainda passa, junto com o seu TI.' },
 ]
 </script>
@@ -28,7 +28,7 @@ const teams = [
         <span class="max-w-xl text-lg text-fg-muted lg:col-span-5">{{ item.detail }}</span>
       </li>
     </ol>
-    <p v-reveal class="mt-6 max-w-2xl text-sm text-fg-subtle">Escopo, prazo e entregas fechados em cada passo. O que não entra está escrito.</p>
+    <p v-reveal class="mt-6 max-w-2xl text-sm text-fg-subtle">O que entra, o prazo e as entregas ficam combinados em cada passo. O que não entra está escrito.</p>
 
     <div class="mt-20 grid gap-x-16 gap-y-10 lg:mt-32 lg:grid-cols-12">
       <div class="lg:col-span-5">

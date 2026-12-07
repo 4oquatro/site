@@ -23,6 +23,7 @@ definePageMeta({ red: true })
 /**
  * The site, told to one sector. The words come from the sector's file; the service and the steps are the same everywhere.
  * Like the home, it comes in the two versions under test (see app/home.ts): the opening and the contact block change.
+ * The opening of version 2 comes without its staircase: the steps are told once, further down.
  */
 const only = useHomeVersion()
 const sector = findSector(String(useRoute().params.sector))
@@ -47,7 +48,7 @@ if (sector) {
 <template>
   <template v-if="sector">
     <div v-if="only !== '2'" class="home-1"><HeroCentered :kicker="`Para ${sector.name}`" :headline="sector.headline" :lead="sector.lead" /></div>
-    <div v-if="only !== '1'" class="home-2"><HeroFlow :kicker="`Para ${sector.name}`" :headline="sector.headline" :lead="sector.lead" /></div>
+    <div v-if="only !== '1'" class="home-2"><HeroFlow bare :kicker="`Para ${sector.name}`" :headline="sector.headline" :lead="sector.lead" /></div>
     <SectorRisks :sector="sector" />
     <StepsSection brief />
     <StopCost v-if="sector.stopCost" :cost="sector.stopCost" />

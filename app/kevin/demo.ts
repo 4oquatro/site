@@ -22,7 +22,7 @@ export const suggestions: { question: string; answer: DemoAnswer }[] = [
       rows: [
         { meta: '−12', title: 'Hoje alguém consegue mandar e-mail como se fosse vocês.', tone: 'danger', word: 'Perigo' },
         { meta: '−8', title: 'Senhas de três contas deste domínio apareceram em vazamentos.', tone: 'warning', word: 'Atenção' },
-        { meta: '0', title: 'Seu site está no ar e o certificado está em dia.', tone: 'success', word: 'Tudo certo' },
+        { meta: '0', title: 'Seu site está no ar e o cadeado de segurança está em dia.', tone: 'success', word: 'Tudo certo' },
       ],
     },
   },

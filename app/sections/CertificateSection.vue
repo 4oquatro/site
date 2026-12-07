@@ -10,9 +10,9 @@ const types = (Object.keys(certificateTypes) as CertificateType[]).map((id) => (
 
 <template>
   <section id="certificado" class="mx-auto w-full max-w-7xl overflow-hidden px-5 py-20 sm:px-10 lg:py-28">
-    <p v-reveal class="text-sm text-fg-muted">Certificado 4o4</p>
+    <p v-reveal class="text-sm text-fg-muted">Selo 4o4</p>
     <div class="mt-4 grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
-      <h2 v-reveal class="display text-4xl md:text-5xl lg:col-span-7">Um selo que qualquer um pode conferir.</h2>
+      <h2 v-reveal class="display text-4xl md:text-5xl lg:col-span-7">Qualquer pessoa pode conferir.</h2>
       <p v-reveal="1" class="max-w-xl text-lg text-fg-muted lg:col-span-5">
         Quem conclui o treinamento, a equipe treinada e a empresa que conclui o Programa recebem um selo com código e página pública, para um cliente ou auditor conferir.
       </p>
@@ -25,7 +25,7 @@ const types = (Object.keys(certificateTypes) as CertificateType[]).map((id) => (
       </li>
     </ol>
     <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
-      <SButton href="/certificado">Conferir um certificado</SButton>
+      <SButton href="/certificado">Conferir um selo</SButton>
       <p class="text-sm text-fg-subtle">Não é certificação oficial nem auditoria.</p>
     </div>
   </section>

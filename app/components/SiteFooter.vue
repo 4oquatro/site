@@ -12,8 +12,8 @@ const groups = [
       { label: 'Como a 4o4 trabalha', to: '/#servico' },
       { label: 'Diagnóstico', to: '/#etapas' },
       { label: 'Programa', to: '/#etapas' },
-      { label: 'Certificado 4o4', to: '/#certificado' },
-      { label: 'Conferir um certificado', to: '/certificado' },
+      { label: 'Selo 4o4', to: '/#certificado' },
+      { label: 'Conferir um selo', to: '/certificado' },
     ],
   },
   {

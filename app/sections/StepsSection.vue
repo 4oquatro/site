@@ -15,12 +15,12 @@ defineProps<{ brief?: boolean }>()
 const steps: { name: string; lead: string; items: string[]; notes?: string[] }[] = [
   {
     name: 'Diagnóstico',
-    lead: 'Com escopo fechado e autorização por escrito. Você sabe onde está e quanto custa corrigir antes de decidir.',
-    items: ['Levantamento de computadores, contas, e-mail e acessos', 'Teste de invasão, com escopo combinado e autorização por escrito', 'Nota de 0 a 100, os problemas por ordem de importância e quanto cada um pode custar em reais', 'Quanto custa corrigir'],
+    lead: 'Com tudo combinado antes e autorização por escrito. Você sabe onde está e quanto custa corrigir antes de decidir.',
+    items: ['Levantamento de computadores, contas, e-mail e acessos', 'Teste de invasão, combinado antes e com autorização por escrito', 'Nota de 0 a 100, os problemas por ordem de importância e quanto cada um pode custar em reais', 'Quanto custa corrigir'],
     notes: [
       'Combinamos antes o que será testado, quando e com quem do seu TI.',
       'O valor é combinado no Raio-X, antes de qualquer compromisso.',
-      'Assinando o Programa em até 30 dias da entrega do Diagnóstico, o valor dele é abatido por inteiro.',
+      'Se a empresa assinar o Programa em até 30 dias da entrega do Diagnóstico, o valor do Diagnóstico é abatido por inteiro.',
     ],
   },
   {

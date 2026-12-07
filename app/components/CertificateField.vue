@@ -18,7 +18,7 @@ function go() {
 
 <template>
   <form novalidate @submit.prevent="go">
-    <label for="codigo" class="text-sm font-medium">Código do certificado</label>
+    <label for="codigo" class="text-sm font-medium">Código do selo</label>
     <div class="mt-2 flex border-b-2 border-fg transition-colors duration-fast focus-within:border-brand-fg">
       <input
         id="codigo"
@@ -38,7 +38,7 @@ function go() {
       </button>
     </div>
     <p id="codigo-nota" class="mt-2 text-sm text-fg-subtle" :role="wrong ? 'alert' : undefined">
-      {{ wrong ? 'Digite o código como está no crachá (ex.: 4o4-XXXX-XXXX).' : 'Está no crachá, na linha "código".' }}
+      {{ wrong ? 'Digite o código como está no selo (ex.: 4o4-XXXX-XXXX).' : 'Está no selo, na linha "código".' }}
     </p>
   </form>
 </template>

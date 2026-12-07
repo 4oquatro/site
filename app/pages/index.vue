@@ -31,7 +31,7 @@ const service = (name: string, serviceType: string, description: string) => ({ '
 
 usePage({
   title: '4o4 — Cibersegurança para empresas de 20 a 150 pessoas',
-  description: 'Raio-X gratuito: uma conversa de 30 minutos, por vídeo, e até 3 pontos de atenção da sua empresa.',
+  description: 'Raio-X sem custo: uma conversa de 30 minutos, por vídeo, e até 3 pontos de atenção da sua empresa.',
   path: '/',
   data: [
     organization,
@@ -43,7 +43,7 @@ usePage({
       mainEntity: [
         question('Somos pequenos demais para isso?', 'Muitos ataques são automáticos: o robô não escolhe por tamanho. E uma empresa pequena também é o caminho para chegar no cliente grande dela.'),
         question('Meu TI já cuida. Preciso da 4o4?', 'A 4o4 não substitui o TI: confere, com autorização, o que ele montou e ajuda a fechar o que faltar.'),
-        question('É caro?', 'O Raio-X não tem custo. Depois, cada passo tem preço e escopo fechados antes de começar. Assinando o Programa em até 30 dias da entrega do Diagnóstico, o valor dele é abatido por inteiro.'),
+        question('É caro?', 'O Raio-X não tem custo. Depois, cada passo tem preço e entregas combinados antes de começar. Se a empresa assinar o Programa em até 30 dias da entrega do Diagnóstico, o valor do Diagnóstico é abatido por inteiro.'),
       ],
     },
   ],

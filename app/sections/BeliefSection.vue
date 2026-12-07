@@ -23,7 +23,7 @@ const starts = [
       </li>
     </ul>
     <p v-reveal class="display mt-10 border-t border-line pt-10 text-3xl md:text-5xl lg:mt-0 lg:pt-16">
-      Quase sempre começa por uma pessoa.
+      Quase sempre envolve uma pessoa.
     </p>
   </section>
 </template>
