@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { track } from '@/analytics'
 import SButton from '@/components/SButton.vue'
+import { site } from '@/site'
 import { theme, type Theme } from '@/theme'
 
 /**
@@ -23,13 +24,24 @@ const ready = ref(false)
 const WAIT = 8000
 const late = ref(false)
 const stalled = computed(() => late.value && !ready.value)
+/** The page around the calendar hears it, to stop saying that the times are right here. */
+const emit = defineEmits<{ stalled: [is: boolean] }>()
+watch(stalled, (is) => emit('stalled', is))
 let waiting: ReturnType<typeof setTimeout> | undefined
 function giveUp() {
   if (ready.value || late.value) return
   late.value = true
   track('agenda_demorou')
 }
-onBeforeUnmount(() => clearTimeout(waiting))
+/** A tab left in the background is not waited on: a browser may hold the calendar back until someone looks. The count starts again when they do. */
+function wait() {
+  clearTimeout(waiting)
+  waiting = setTimeout(() => (document.hidden ? document.addEventListener('visibilitychange', wait, { once: true }) : giveUp()), WAIT)
+}
+onBeforeUnmount(() => {
+  clearTimeout(waiting)
+  document.removeEventListener('visibilitychange', wait)
+})
 const SCRIPT = 'https://app.cal.com/embed/embed.js'
 
 type CalApi = ((...args: unknown[]) => void) & { q?: unknown[]; ns?: Record<string, CalApi>; loaded?: boolean }
@@ -81,7 +93,7 @@ function show() {
   watch(look, dress)
   space('on', { action: 'linkReady', callback: () => (ready.value = true) })
   space('on', { action: 'linkFailed', callback: giveUp })
-  waiting = setTimeout(giveUp, WAIT)
+  wait()
   space('on', { action: 'bookingSuccessful', callback: () => track('conversa_marcada') })
 }
 </script>
@@ -94,14 +106,20 @@ function show() {
       <!-- Shows while Cal.com answers, and gains a way out when it takes too long. -->
       <div v-if="!ready" role="status" :class="{ 'absolute inset-x-0 top-0': !stalled }">
         <p class="font-mono text-sm text-fg-subtle">{{ stalled ? 'A agenda não abriu aqui.' : 'Abrindo a agenda…' }}</p>
-        <SButton v-if="stalled" :href="url" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
+        <template v-if="stalled">
+          <SButton :href="url" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
+          <p class="mt-4 text-sm text-fg-muted">
+            Se preferir, escreva para
+            <a :href="`mailto:${site.email}`" class="font-mono text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ site.email }}</a>.
+          </p>
+        </template>
       </div>
       <!-- Kept at its width while it waits out of sight, so a calendar that arrives late is laid out right.
            Out of sight for everyone: Cal.com writes its own error in here, in English. -->
       <div ref="box" class="relative w-full" :class="{ 'invisible h-0 overflow-hidden': stalled }" :aria-hidden="stalled || undefined" />
     </div>
     <p class="mt-4 text-sm text-fg-subtle">
-      A agenda é do Cal.com.
+      A agenda é do Cal.com, o sistema de agendamento que usamos.
       <a v-if="!stalled" :href="url" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Abrir em outra aba</a>
     </p>
   </div>

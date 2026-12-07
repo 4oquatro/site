@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import BigPixels from '@/components/BigPixels.vue'
 import SButton from '@/components/SButton.vue'
 import Wordmark from '@/components/Wordmark.vue'
@@ -14,6 +14,8 @@ import { site } from '@/site'
 const props = defineProps<{ shown: boolean; topic?: string }>()
 const { email, whatsapp, bookingUrl, ctaNote } = site
 const hasCalendar = computed(() => site.canBook)
+/** True while the calendar has not opened and the block offers it in a tab of its own. */
+const stalled = ref(false)
 const RING = ['XXX', 'X.X', 'XXX']
 /** `topic` goes in the subject of the e-mail, so a message says which page it came from. */
 const mailto = `mailto:${email}${props.topic ? `?subject=${encodeURIComponent(`Contato pelo site: ${props.topic}`)}` : ''}`
@@ -28,7 +30,7 @@ const mailto = `mailto:${email}${props.topic ? `?subject=${encodeURIComponent(`C
         <div class="grid items-end gap-x-16 gap-y-8 lg:grid-cols-12">
           <div class="lg:col-span-7">
             <h2 v-reveal class="display text-5xl md:text-display">Peça o Raio-X.</h2>
-            <p v-reveal="1" class="mt-6 max-w-xl text-xl text-fg-muted">{{ ctaNote }} Escolha um horário aqui embaixo. Se preferir, escreva:</p>
+            <p v-reveal="1" class="mt-6 max-w-xl text-xl text-fg-muted">{{ ctaNote }} {{ stalled ? 'Use o botão abaixo para escolher o dia e o horário.' : 'Escolha um horário aqui embaixo.' }} Se preferir, escreva:</p>
           </div>
           <div v-reveal="2" class="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
             <a :href="mailto" class="inline-flex h-11 items-center font-mono text-lg underline decoration-line-strong underline-offset-4 hover:decoration-fg">{{ email }}</a>
@@ -44,7 +46,7 @@ const mailto = `mailto:${email}${props.topic ? `?subject=${encodeURIComponent(`C
           <p class="font-mono text-xs text-fg-subtle">agenda · 30 minutos, por vídeo, sem custo</p>
           <Wordmark class="h-[18px] text-brand-fg" />
         </div>
-        <BookingCalendar v-if="shown && hasCalendar" :url="bookingUrl" name="home" />
+        <BookingCalendar v-if="shown && hasCalendar" :url="bookingUrl" name="home" @stalled="stalled = $event" />
       </div>
     </div>
   </section>
