@@ -93,11 +93,12 @@ function show() {
     <div class="relative overflow-hidden" :class="{ 'min-h-[59rem] md:min-h-[36rem]': !stalled }">
       <!-- Shows while Cal.com answers, and gains a way out when it takes too long. -->
       <div v-if="!ready" role="status" :class="{ 'absolute inset-x-0 top-0': !stalled }">
-        <p class="font-mono text-sm text-fg-subtle">Abrindo a agenda…</p>
+        <p class="font-mono text-sm text-fg-subtle">{{ stalled ? 'A agenda não abriu aqui.' : 'Abrindo a agenda…' }}</p>
         <SButton v-if="stalled" :href="url" variant="primary" class="mt-5">Abrir a agenda em outra aba</SButton>
       </div>
-      <!-- Kept at its width while it waits out of sight, so a calendar that arrives late is laid out right. -->
-      <div ref="box" class="relative w-full" :class="{ 'h-0 overflow-hidden': stalled }" />
+      <!-- Kept at its width while it waits out of sight, so a calendar that arrives late is laid out right.
+           Out of sight for everyone: Cal.com writes its own error in here, in English. -->
+      <div ref="box" class="relative w-full" :class="{ 'invisible h-0 overflow-hidden': stalled }" :aria-hidden="stalled || undefined" />
     </div>
     <p class="mt-4 text-sm text-fg-subtle">
       A agenda é do Cal.com.
