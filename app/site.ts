@@ -24,6 +24,8 @@ export const site = {
   /** Legal name and CNPJ, shown at the bottom of every page once filled in. */
   legalName: '',
   cnpj: '',
+  /** The visit counter on the 4o4's own server (Umami). The ID is not a secret: it is in the HTML of every page. */
+  umami: { script: 'https://stats.4o4.com.br/script.js', id: '87e4f12d-59c5-4ac0-b531-3d63aa66152c', domains: '4o4.com.br' },
   /** Country and area code plus number, digits only. Empty hides the WhatsApp button. */
   whatsapp: (import.meta.env.VITE_WHATSAPP as string | undefined) ?? '',
 }

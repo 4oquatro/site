@@ -30,8 +30,10 @@ Addresses live in `app/site.ts`; values that change per environment come from `.
 - `VITE_BOOKING_URL`: Cal.com link. Shows the calendar on `/conversa`.
 - `VITE_KEVIN_URL`: public address of Kevin. Without it, "Abrir o Kevin" is hidden.
 - `VITE_WHATSAPP`: number with country and area code, digits only. Without it, the WhatsApp button is hidden.
-- `VITE_GA_ID`: Google Analytics ID (`G-...`). Turns on visit counting and the consent notice.
-- `email`, `legalName`, `cnpj`: edited in `app/site.ts`.
+- `VITE_GA_ID`: Google Analytics ID (`G-...`). Turns on Google Analytics and its consent notice.
+- `email`, `legalName`, `cnpj`, `umami`: edited in `app/site.ts`.
+
+Visits are counted twice over (`app/analytics.ts`). Umami, on the 4o4's own server, counts every visit to `4o4.com.br` without cookies and asks nothing; on any other address (a preview, `npm run dev`) its script sends nothing. Google Analytics counts only the visitors who accept the notice. Both get the same events.
 
 `.env.development.local` is read only by `npm run dev`, for values that should exist only on this machine.
 
@@ -86,7 +88,7 @@ Nothing is counted before the visitor clicks "Aceitar". Events: `page_view`, `do
 
 The home (`app/pages/index.vue`) has two versions that differ in the opening and in the contact block. Both are in the published HTML; a small script in the page head (`nuxt.config.ts`) draws one per visitor, keeps it in `localStorage` (`4o4:home`) and sets `data-home` on `<html>`, and CSS hides the other (`app/design/main.css`). `?home=1` or `?home=2` forces a version.
 
-Every Analytics event carries `home_version`. To compare the versions in GA4, register it once as an event-scoped custom dimension (Admin, Custom definitions).
+Every event, in Umami and in Google Analytics, carries `home_version`. To compare the versions in GA4, register it once as an event-scoped custom dimension (Admin, Custom definitions).
 
 `utm_*` labels in the address are kept for the visit and handed to the Cal.com calendar, so a booking records its campaign. The version of the home goes with them as `utm_term` (`home-1` or `home-2`), in the calendar on the page and in the link that opens it in a new tab, so Cal.com shows the version on each booking.
 

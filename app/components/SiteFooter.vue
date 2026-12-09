@@ -70,7 +70,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-red
       <span v-if="site.cnpj" class="font-mono text-xs">CNPJ {{ site.cnpj }}</span>
       <span v-if="route.path !== '/kevin'">{{ site.city }}</span>
       <button type="button" class="h-11 text-left underline decoration-transparent underline-offset-4 transition-colors duration-fast hover:text-fg hover:decoration-fg sm:ml-auto" @click="toTop">Voltar ao topo</button>
-      <button v-if="analyticsOn" type="button" class="h-11 text-left underline decoration-transparent underline-offset-4 transition-colors duration-fast hover:text-fg hover:decoration-fg" @click="consent = ''">Contagem de visitas</button>
+      <button v-if="analyticsOn" type="button" class="h-11 text-left underline decoration-transparent underline-offset-4 transition-colors duration-fast hover:text-fg hover:decoration-fg" @click="consent = ''">Google Analytics</button>
     </div>
     </div>
   </footer>

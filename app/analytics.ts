@@ -5,7 +5,9 @@ import { homeVersion } from './home'
 import { site } from './site'
 
 /**
- * Google Analytics, only after the visitor says yes. Without VITE_GA_ID none of this exists: no notice, no script.
+ * Two counters. Umami runs on the 4o4's own server, sets no cookie and keeps nothing on the device: it counts every visit
+ * to the published site. Google Analytics counts only after the visitor says yes, and without VITE_GA_ID it does not
+ * exist: no notice, no script.
  * What is counted: pages seen and the clicks that lead to a conversation. Every event carries the page it happened on,
  * so each sector page can be compared with the others, and the version of the home the visitor was given (`home_version`).
  */
@@ -32,9 +34,33 @@ function load() {
   document.head.append(script)
 }
 
-/** Counts one thing that happened. Does nothing until there is consent. */
-export function track(name: string, details: Record<string, string> = {}) {
+/**
+ * Umami counts the pages by itself, also when the address changes without a load; a jump inside a page (`#contato`) is
+ * not another page. The browser's "do not track" is respected, and off the published site (`data-domains`) the script
+ * sends nothing.
+ */
+function loadUmami() {
+  const script = document.createElement('script')
+  script.defer = true
+  script.src = site.umami.script
+  script.dataset.websiteId = site.umami.id
+  script.dataset.domains = site.umami.domains
+  script.dataset.excludeHash = 'true'
+  script.dataset.doNotTrack = 'true'
+  document.head.append(script)
+}
+
+type Details = Record<string, string>
+
+/** To Google Analytics, and only with consent. */
+function google(name: string, details: Details) {
   if (consent.value === 'yes') gtag?.('event', name, { home_version: homeVersion.value, ...details })
+}
+
+/** Counts one thing that happened: in Umami always, in Google Analytics with consent. */
+export function track(name: string, details: Details = {}) {
+  ;(window as unknown as { umami?: { track: (name: string, data: Details) => void } }).umami?.track(name, { home_version: homeVersion.value, ...details })
+  google(name, details)
 }
 
 /** What a click on a link means, by where it leads. Empty for links that are not worth counting. */
@@ -60,8 +86,14 @@ function keepCampaign() {
 
 export function startAnalytics(router: Router) {
   keepCampaign()
+  loadUmami()
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest?.('a')
+    const name = link && clickName(link.getAttribute('href') ?? '')
+    if (name) track(name, { link_text: (link.textContent ?? '').trim().slice(0, 60) })
+  })
   if (!analyticsOn) return
-  const pageView = () => track('page_view', { page_location: location.href })
+  const pageView = () => google('page_view', { page_location: location.href })
   watch(
     consent,
     (answer) => {
@@ -72,9 +104,4 @@ export function startAnalytics(router: Router) {
     { immediate: true },
   )
   router.afterEach((to, from) => to.path !== from.path && pageView())
-  document.addEventListener('click', (event) => {
-    const link = (event.target as Element).closest?.('a')
-    const name = link && clickName(link.getAttribute('href') ?? '')
-    if (name) track(name, { link_text: (link.textContent ?? '').trim().slice(0, 60) })
-  })
 }
