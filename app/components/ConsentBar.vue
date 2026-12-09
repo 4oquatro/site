@@ -11,11 +11,11 @@ onMounted(() => (ready.value = true))
 </script>
 
 <template>
-  <aside v-if="analyticsOn && ready && !consent" aria-label="Google Analytics" class="fixed inset-x-0 bottom-0 z-overlay border-t border-line-strong bg-surface">
+  <aside v-if="analyticsOn && ready && !consent" aria-label="Escolha de cookies" class="fixed inset-x-0 bottom-0 z-overlay border-t border-line-strong bg-surface">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-x-10 gap-y-4 px-5 py-4 sm:px-10 md:flex-row md:items-center">
       <p class="max-w-2xl text-sm text-fg-muted">
-        <span class="font-medium text-fg">Podemos usar também o Google Analytics?</span>
-        Já contamos as visitas sem cookies, no nosso servidor. O Google Analytics ajuda a ver quais páginas funcionam, com cookies dele. Sem anúncio e sem venda de dados.
+        <span class="font-medium text-fg">Podemos usar o Google Analytics?</span>
+        Contamos as visitas no nosso servidor, sem cookies, e isso continua se você recusar. O Google Analytics é opcional e usa cookies dele. Sem anúncio e sem venda de dados.
         <RouterLink to="/privacidade" class="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">Privacidade</RouterLink>
       </p>
       <div class="flex gap-3 md:ml-auto">
